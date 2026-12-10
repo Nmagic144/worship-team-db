@@ -1,0 +1,16 @@
+USE worship_team;
+
+CREATE TABLE Member (
+  Member_ID INT AUTO_INCREMENT PRIMARY KEY,
+  First_Name VARCHAR(50) NOT NULL,
+  Last_Name VARCHAR(50) NOT NULL,
+  Phone VARCHAR(20) NULL,
+  Email VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Team_Role (
+  Role_ID INT AUTO_INCREMENT PRIMARY KEY,
+  Category VARCHAR(50) NOT NULL,
+  Role_Name VARCHAR(50) NOT NULL,
+  UNIQUE (Category, Role_Name)
+);
