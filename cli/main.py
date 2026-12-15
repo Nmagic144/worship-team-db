@@ -10,9 +10,9 @@ import os
 import pymysql
 from pymysql.connections import Connection
 
-from create_new_member import create_new_member
-from email_service_members import email_service_members
-from reserve_rehearsal import reserve_rehearsal
+from create_new_member import create_new_member  # pyright: ignore[reportImplicitRelativeImport]
+from email_service_members import email_service_members  # pyright: ignore[reportImplicitRelativeImport]
+from reserve_rehearsal import reserve_rehearsal  # pyright: ignore[reportImplicitRelativeImport]
 
 
 def connect() -> Connection:
