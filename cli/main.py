@@ -53,6 +53,8 @@ def main():
                     reserve_rehearsal(conn)
                 case 3:
                     create_new_member(conn)
+                case _:
+                    pass
     finally:
         conn.close()
 
