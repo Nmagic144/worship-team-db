@@ -6,7 +6,9 @@ PROMPT = \
 3 - Create New Member
 """
 
-from 
+from create_new_member import create_new_member
+from email_service_members import email_service_members
+from reserve_rehearsal import reserve_rehearsal
 
 def main():
     while True:
@@ -24,3 +26,8 @@ def main():
             case 0:
                 return 0
             case 1:
+                email_service_members()
+            case 2:
+                reserve_rehearsal()
+            case 3:
+                create_new_member()

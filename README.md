@@ -1,7 +1,5 @@
 # Worship Team DB
 
-This is the readme for Worship Team DB
-
 ## Getting it working
 
 ### Requirements
@@ -120,7 +118,9 @@ ALTER USER 'worship_app'@'localhost' IDENTIFIED BY 'a-new-password';
 To start over, run the loop above again. Any data you added by hand will be
 lost, because `00` drops the whole database.
 
-To install necessary packages for python cli
+## Python CLI
+
+To install necessary packages:
 ```
 python3 -m venv .venv
 source .venv/bin/activate
