@@ -7,21 +7,21 @@ def email_service_members(connection: Connection):
 
     while True:
 
-        service_id = input("input service id (or q to quit):\n")
+        cmd = input("input service id (or q to quit):\n")
 
-        if service_id == "q":
+        if cmd == "q":
             return 0
 
         try:
-            service_id = int(service_id)
-            assert service_id is int
+            service_id = int(cmd)
+            assert type(service_id) is int
 
         except (ValueError, AssertionError) as e:
             print("service id not valid. try again.\n")
             continue
 
         try:
-            member_ids = get_members_from_service(connection, service_id)
+            member_ids = get_member_ids_from_service(connection, service_id)
 
             if len(member_ids) == 0:
                 raise ValueError
@@ -32,16 +32,18 @@ def email_service_members(connection: Connection):
         send_emails(connection, service_id, member_ids)
 
 
-def get_members_from_service(connection: Connection, service_id: int):
+def get_member_ids_from_service(connection: Connection, service_id: int):
 
     with connection.cursor() as cursor:
-        sql = f"SELECT Member_ID FROM Serves_As WHERE Service_ID = {service_id}"
+        sql = f"SELECT DISTINCT Member_ID FROM Serves_As WHERE Service_ID = {service_id}"
         cursor.execute(sql)
 
         connection.commit()
 
-        members = cursor.fetchall()
-        return members
+        member_table = cursor.fetchall()
+        member_ids = tuple(row[0] for row in member_table)
+
+    return member_ids
 
 def send_emails(connection: Connection, service_id: int, member_ids: tuple):
     for member_id in member_ids:
@@ -63,8 +65,7 @@ def compose_and_send_email(connection: Connection, service_id: int, member_id: i
         connection.commit()
         member_tuple = cursor.fetchone()
         assert member_tuple is not None
-        member_fname: str = member_tuple[0][0]
-        email_addr: str = member_tuple[0][1]
+        member_fname, email_addr = member_tuple
 
         # get rehearsal location details
         cursor.execute(
