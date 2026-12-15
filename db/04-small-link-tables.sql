@@ -1,0 +1,23 @@
+USE worship_team;
+
+CREATE TABLE Member_Instruments (
+  Member_ID INT NOT NULL,
+  Instrument VARCHAR(50) NOT NULL,
+  PRIMARY KEY (Member_ID, Instrument),
+  FOREIGN KEY (Member_ID) REFERENCES Member_ID (Member_ID) ON DELETE CASCADE
+);
+
+CREATE TABLE Song_Themes (
+  Song_ID INT NOT NULL,
+  Theme VARCHAR(50) NOT NULL,
+  PRIMARY KEY (Song_ID, Theme),
+  FOREIGN KEY (Song_ID) REFERENCES SONG (Song_ID) ON DELETE CASCADE
+);
+
+CREATE TABLE Written_By (
+  Song_ID INT NOT NULL,
+  Artist_ID INT NULL NULL,
+  PRIMARY KEY (Song_ID, Artist_ID),
+  FOREIGN KEY (Song_ID) REFERENCES Song (Song_ID) ON DELETE CASCADE,
+  FOREIGN KEY (Artist_ID) REFERENCES Artist (Artist_ID) ON DELETE RESTRICT
+);
