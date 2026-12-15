@@ -1,0 +1,12 @@
+USE worship_team;
+
+CREATE TABLE Serves_As (
+  Service_ID INT NOT NULL,
+  Member_ID INT NOT NULL,
+  Role_ID INT NOT NULL,
+  Confirmed BOOLEAN NOT NULL DEFAULT FALSE,
+  PRIMARY KEY (Service_ID, Member_ID, Role_ID),
+  FOREIGN KEY (Service_ID) REFERENCES Service (Service_ID) ON DELETE CASCADE,
+  FOREIGN KEY (Member_ID) REFERENCES Member (Member_ID) ON DELETE CASCADE,
+  FOREIGN KEY (Role_ID) REFERENCES Team_Role (Role_ID) ON DELETE RESTRICT
+);
