@@ -1,0 +1,1 @@
+# need to insert member details into member and instrument
