@@ -69,7 +69,7 @@ def compose_and_send_email(connection: Connection, service_id: int, member_id: i
 
         # get rehearsal location details
         cursor.execute(
-            f"SELECT r.Rehearsal_Number AS Rno, r.Room AS Room, r.Date AS Date \
+            f"SELECT r.Rehearsal_Number AS Rno, r.Room AS Room, r.Rehearsal_Date AS Date \
             FROM Attends AS a \
                 JOIN Rehearsal AS r \
                 ON a.Service_ID = r.Service_ID \

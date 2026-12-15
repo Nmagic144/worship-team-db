@@ -4,7 +4,7 @@ def send_email(
     print("sent (fake) email like the following:\n\n")
 
     print(
-        f"TO: {to}" \
+        f"TO: {to}\n" \
         f"SUBJECT:\n{subject}\n\n" \
         f"BODY:\n{body}"
     )
