@@ -1,5 +1,7 @@
 # Worship Team DB
 
+Project by Nathanael Martin and John Dearing
+
 ## Getting it working
 
 ### Requirements
@@ -70,4 +72,7 @@ pip install -r requirements.txt
 ```
 
 To run:
+```
+source .venv/bin/activate
 python3 cli/main.py
+```
