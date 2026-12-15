@@ -145,21 +145,37 @@ VALUES
   (8, 'Praise');
 
 INSERT INTO
-  Serves_As (Service_ID, Member_ID, Role_ID, Confirmed)
+  Serves_As (Service_ID, Member_ID, Role_ID)
 VALUES
-  (2, 1, 1, TRUE),
-  (2, 4, 2, TRUE),
-  (2, 3, 3, TRUE),
-  (2, 2, 4, TRUE),
-  (2, 6, 5, TRUE),
-  (2, 5, 7, TRUE),
-  (1, 4, 1, TRUE),
-  (1, 1, 2, TRUE),
-  (1, 3, 3, TRUE),
-  (1, 6, 4, TRUE),
-  (1, 2, 5, FALSE),
-  (1, 5, 7, TRUE),
-  (1, 5, 6, TRUE);
+  (2, 1, 1),
+  (2, 4, 2),
+  (2, 3, 3),
+  (2, 2, 4),
+  (2, 6, 5),
+  (2, 5, 7),
+  (1, 4, 1),
+  (1, 1, 2),
+  (1, 3, 3),
+  (1, 6, 4),
+  (1, 2, 5),
+  (1, 5, 7),
+  (1, 5, 6);
+
+INSERT INTO
+  Service_Confirmation (Service_ID, Member_ID, Confirmed)
+VALUES
+  (2, 1, TRUE),
+  (2, 4, TRUE),
+  (2, 3, TRUE),
+  (2, 2, TRUE),
+  (2, 6, TRUE),
+  (2, 5, TRUE),
+  (1, 4, TRUE),
+  (1, 1, TRUE),
+  (1, 3, TRUE),
+  (1, 6, TRUE),
+  (1, 2, FALSE),
+  (1, 5, TRUE);
 
 INSERT INTO
   Attends (Member_ID, Service_ID, Rehearsal_Number, Present)
