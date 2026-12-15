@@ -1,33 +1,61 @@
-PROMPT = \
-"""Which function would you like to test?
+PROMPT = """Which function would you like to test?
 0 - Exit
 1 - Email members in server
 2 - Reserve rehearsal
 3 - Create New Member
 """
 
+import os
+
+import pymysql
+from pymysql.connections import Connection
+
 from create_new_member import create_new_member
 from email_service_members import email_service_members
 from reserve_rehearsal import reserve_rehearsal
 
+
+def connect() -> Connection:
+    return pymysql.connect(
+        host=os.environ.get("WORSHIP_DB_HOST", "localhost"),
+        user=os.environ.get("WORSHIP_DB_USER", "worship_app"),
+        password=os.environ.get("WORSHIP_DB_PASSWORD", "TEMPORARY"),
+        database=os.environ.get("WORSHIP_DB_NAME", "worship_team"),
+        unix_socket=os.environ.get("WORSHIP_DB_SOCKET"),
+        autocommit=False,
+    )
+
+
 def main():
-    while True:
+    try:
+        conn = connect()
+    except pymysql.MySQLError as e:
+        print(f"Could not connect to the database: {e}")
+        return 1
 
-        cmd = input(PROMPT)
-        
-        try:
-            cmd_i = int(cmd)
-            assert (0 <= cmd_i <= 3)
-        except (ValueError, AssertionError) as e:
-            print("cmd not valid. try again.\n")
-            continue
+    try:
+        while True:
+            cmd = input(PROMPT)
 
-        match cmd_i:
-            case 0:
-                return 0
-            case 1:
-                email_service_members()
-            case 2:
-                reserve_rehearsal()
-            case 3:
-                create_new_member()
+            try:
+                cmd_i = int(cmd)
+                assert 0 <= cmd_i <= 3
+            except (ValueError, AssertionError) as e:
+                print("cmd not valid. try again.\n")
+                continue
+
+            match cmd_i:
+                case 0:
+                    return 0
+                case 1:
+                    email_service_members(conn)
+                case 2:
+                    reserve_rehearsal(conn)
+                case 3:
+                    create_new_member(conn)
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
